@@ -146,12 +146,27 @@ header.hero{background:var(--ink);color:#eef2f7;position:relative;overflow:hidde
 .head .links a{font:500 13px var(--sans);padding:7px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
 .head .links a:hover{border-color:var(--ink)}
 .ppl-h{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:44px 0 14px}
-.ppl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .person{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
 .person b{display:block;font-weight:600}
 .person span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
 .person .r{font:500 11px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.person .plinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.person .plinks a{font:500 12px var(--sans);padding:4px 9px;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.person .plinks a:hover{border-color:var(--ink)}
 .person .plink{display:inline-block;color:var(--ink);font:500 12.5px var(--sans);text-underline-offset:2px;margin-top:4px}
+/* people pyramid: head > researchers > assistants > members */
+.ppl{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.ppl .person{flex:0 1 calc((100% - 28px)/3)}
+#researchers .person{flex:0 1 calc((100% - 14px)/2);padding:24px;gap:22px}
+#researchers .avatar.sm{width:88px;height:88px;font-size:34px;border-radius:14px}
+#researchers .person b{font-size:20px}
+#researchers .person span{font-size:14.5px}
+#researchers .plinks a{font-size:13px;padding:5px 11px}
+#members .person{flex:0 1 calc((100% - 42px)/4);padding:14px;gap:12px}
+#members .avatar.sm{width:52px;height:52px;font-size:21px}
+#members .person b{font-size:15px}
+#members .person span{font-size:13px}
+.ppl-h{text-align:center}
 /* FACILITIES */
 .fac{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
 .fcol{border-top:2px solid var(--ink);padding-top:16px}
@@ -192,7 +207,9 @@ nav.top ul.open{display:flex}
 .stats .wrap{grid-template-columns:repeat(3,1fr)}
 .stat:nth-child(4){border-left:0;padding-left:0}
 .about-grid,.contact{grid-template-columns:1fr;gap:32px}
-.areas,.vgrid,.ppl{grid-template-columns:1fr 1fr}
+.areas,.vgrid{grid-template-columns:1fr 1fr}
+.ppl .person,#members .person{flex-basis:calc((100% - 14px)/2)}
+#researchers .person{flex-basis:100%}
 .fac{grid-template-columns:1fr 1fr}
 .head{grid-template-columns:1fr}
 .head .avatar{max-width:180px}
@@ -200,7 +217,8 @@ nav.top ul.open{display:flex}
 @media (max-width:640px){
 .wrap{padding:0 18px}
 section{padding:68px 0}
-.areas,.vgrid,.ppl,.fac{grid-template-columns:1fr}
+.areas,.vgrid,.fac{grid-template-columns:1fr}
+.ppl .person,#members .person,#researchers .person{flex-basis:100%}
 .vcard.feature{grid-column:auto;grid-row:auto}
 .vcard.feature .vbody h3{font-size:24px}
 .vcard.feature .thumb .ph{font-size:24px;padding:18px}
@@ -360,6 +378,7 @@ section{padding:68px 0}
 <a href="https://scholar.google.com/citations?user=i2hguUsAAAAJ">Google Scholar ↗</a>
 <a href="https://www.researchgate.net/lab/Artificial-Intelligence-and-Intelligent-Systems-Laboratory-Tufan-Kumbasar">ResearchGate lab ↗</a>
 <a href="https://www.youtube.com/@TufanKumbasar">YouTube ↗</a>
+<a href="https://github.com/kumbasart">GitHub ↗</a>
 </div>
 </div>
 </div>
@@ -526,8 +545,16 @@ $('#pubn').textContent = f(m.publications);
 }
 /* ---------- people ---------- */
 const RES = [
-['Dr. Ertuğrul Keçeci','Researcher','Federated learning for system identification; explainable fuzzy ODEs.','Keçeci'],
-['Dr. Mert Can Kurucu','Researcher','Robust learning with fractional-calculus-based adaptive loss functions.','Kurucu']
+['Dr. Ertuğrul Keçeci','Researcher','Federated learning for system identification; explainable fuzzy ODEs.','Keçeci',[
+['Personal page','https://akademi.itu.edu.tr/en/kececie/'],
+['Google Scholar','https://scholar.google.com/citations?user=bJYpcNYAAAAJ'],
+['ResearchGate','https://www.researchgate.net/profile/Ertugrul-Kececi'],
+['GitHub','https://github.com/ertugrulkececi']]],
+['Dr. Mert Can Kurucu','Researcher','Robust learning with fractional-calculus-based adaptive loss functions.','Kurucu',[
+['Personal page','https://akademi.itu.edu.tr/en/kurucum/'],
+['Google Scholar','https://scholar.google.com/citations?user=JFJ7UVkAAAAJ'],
+['ResearchGate','https://www.researchgate.net/profile/Mert-Kurucu'],
+['GitHub','https://github.com/mertcankurucu']]]
 ];
 const RAS = [
 ['Murat Furkan Mansur','Research Assistant','Physics-informed, interpretable neural surrogates for nonlinear systems.','Mansur'],
@@ -540,7 +567,7 @@ const MEM = [
 ['Hüda Sedaki','Member','','']
 ];
 const initials = n => n.replace(/^Dr\.\s+/,'').split(' ').map(w=>w[0]).filter(ch=>ch===ch.toUpperCase()).slice(0,2).join('');
-const personHTML = ([n,r,d,k]) => `<div class="person reveal"><div class="avatar sm">${initials(n)}</div><div><div class="r">${r}</div><b>${n}</b>${d?`<span>${d}</span>`:''}${k?`<a class="plink" href="https://scholar.google.com/scholar?q=${encodeURIComponent('author:"'+n.split(' ').pop()+'" author:"Kumbasar"')}">Papers ↗</a>`:''}</div></div>`;
+const personHTML = ([n,r,d,k,links]) => `<div class="person reveal"><div class="avatar sm">${initials(n)}</div><div><div class="r">${r}</div><b>${n}</b>${d?`<span>${d}</span>`:''}${links ? `<div class="plinks">${links.map(([l,u])=>`<a href="${u}">${l} ↗</a>`).join('')}</div>` : (k?`<a class="plink" href="https://scholar.google.com/scholar?q=${encodeURIComponent('author:"'+n.split(' ').pop()+'" author:"Kumbasar"')}">Papers ↗</a>`:'')}</div></div>`;
 $('#researchers').innerHTML = RES.map(personHTML).join('');
 $('#ras').innerHTML = RAS.map(personHTML).join('');
 $('#members').innerHTML = MEM.map(personHTML).join('');
