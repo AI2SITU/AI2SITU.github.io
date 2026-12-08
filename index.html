@@ -363,6 +363,8 @@ section{padding:68px 0}
 </div>
 </div>
 </div>
+<div class="ppl-h">Researchers</div>
+<div class="ppl" id="researchers"></div>
 <div class="ppl-h">Research assistants</div>
 <div class="ppl" id="ras"></div>
 <div class="ppl-h">Members</div>
@@ -523,8 +525,11 @@ $('#statsnote').innerHTML = `<a href="${m.source}" style="color:inherit">Google 
 $('#pubn').textContent = f(m.publications);
 }
 /* ---------- people ---------- */
+const RES = [
+['Dr. Ertuğrul Keçeci','Researcher','Federated learning for system identification; explainable fuzzy ODEs.','Keçeci'],
+['Dr. Mert Can Kurucu','Researcher','Robust learning with fractional-calculus-based adaptive loss functions.','Kurucu']
+];
 const RAS = [
-['Ertuğrul Keçeci','Research Assistant','Federated learning for system identification; explainable fuzzy ODEs.','Keçeci'],
 ['Murat Furkan Mansur','Research Assistant','Physics-informed, interpretable neural surrogates for nonlinear systems.','Mansur'],
 ['Fuat Işıklan','Research Assistant','','']
 ];
@@ -534,8 +539,9 @@ const MEM = [
 ['Batu Yeken','Member','',''],
 ['Hüda Sedaki','Member','','']
 ];
-const initials = n => n.split(' ').map(w=>w[0]).filter(ch=>ch===ch.toUpperCase()).slice(0,2).join('');
+const initials = n => n.replace(/^Dr\.\s+/,'').split(' ').map(w=>w[0]).filter(ch=>ch===ch.toUpperCase()).slice(0,2).join('');
 const personHTML = ([n,r,d,k]) => `<div class="person reveal"><div class="avatar sm">${initials(n)}</div><div><div class="r">${r}</div><b>${n}</b>${d?`<span>${d}</span>`:''}${k?`<a class="plink" href="https://scholar.google.com/scholar?q=${encodeURIComponent('author:"'+n.split(' ').pop()+'" author:"Kumbasar"')}">Papers ↗</a>`:''}</div></div>`;
+$('#researchers').innerHTML = RES.map(personHTML).join('');
 $('#ras').innerHTML = RAS.map(personHTML).join('');
 $('#members').innerHTML = MEM.map(personHTML).join('');
 /* ---------- misc ---------- */
